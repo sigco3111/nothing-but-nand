@@ -300,8 +300,8 @@ void main() {
     const cols = ["#ff5433", "#ff9a29", "#f0cf3f", "#54c97c"];
     g.font = `800 7.6px Handjet, ui-monospace, monospace`; g.textAlign = "left"; g.fillText("NAND", -66.5, -26);
     cols.forEach((k, i) => { g.fillStyle = k; g.fillRect(-66.2 + i * 4.3, -23.4, 3.5, 1.5); });
-    g.fillStyle = "#1b1a1c"; g.font = `500 2.7px "Schibsted Grotesk", sans-serif`; g.textAlign = "center";
-    g.fillText("Left", -53.5, 17.2); g.fillText("Right", 53.5, 17.2);
+    g.fillStyle = "#1b1a1c"; g.font = `500 2.7px "Schibsted Grotesk", "Noto Sans KR", sans-serif`; g.textAlign = "center";
+    g.fillText("왼쪽", -53.5, 17.2); g.fillText("오른쪽", 53.5, 17.2);
     g.fillStyle = "rgba(255,240,225,.92)";
     for (const [x, s] of [[-53.5, -1], [53.5, 1]]) { g.beginPath(); g.moveTo(x + s * 3.4, 0); g.lineTo(x - s * 2.2, -3.3); g.lineTo(x - s * 2.2, 3.3); g.closePath(); g.lineJoin = "round"; g.fill(); }
     return c;

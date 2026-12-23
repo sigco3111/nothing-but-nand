@@ -13,11 +13,11 @@
     const game = NN.choose(/^\?snake\b/.test(location.search) ? "snake" : "bricks"), program = NN.assemble(NN[game.source]), info = NN.buildChip(program.words);
     $("count").textContent = num(info.gates);
     $("swap").addEventListener("click", NN.swap);
-    $("swap").textContent = $("how-swap").textContent = `Play ${game === NN.games.snake ? "Bricks" : "Snake"}`;
-    $("boottext").textContent = `Placing ${num(info.gates)} gates`;
+    $("swap").textContent = $("how-swap").textContent = `${game === NN.games.snake ? "벽돌깨기" : "스네이크"} 하기`;
+    $("boottext").textContent = `게이트 ${num(info.gates)}개 배치 중`;
     await paint();
     const L = NN.layout(info);
-    $("boottext").textContent = "Switching on";
+    $("boottext").textContent = "전원 켜는 중";
     await paint();
     const M = new NN.Machine(info);
     let S;
@@ -31,7 +31,7 @@
   /** Without WebGL 2 there is no inside to show, but the chip still runs. */
   function flatGame(M, info) {
     app.dataset.ready = "flat"; app.dataset.place = "outside";
-    $("lead").textContent = "This browser can't draw the inside of the chip, because WebGL 2 is missing or switched off. The game still runs, one gate at a time. Play it with the left and right arrow keys.";
+    $("lead").textContent = "이 브라우저에서 WebGL 2를 사용할 수 없어 칩 내부를 그릴 수 없어요. 게이트 시뮬레이션과 게임은 돌아가요. 좌우 방향키로 조작하세요.";
     const g = $("screen").getContext("2d"), img = g.createImageData(32, 32); let last = performance.now();
     NN.how(M, info);
     const key = (v) => (e) => { if (v && $("how").open) return; if (e.key === "ArrowLeft") M.left = v; else if (e.key === "ArrowRight") M.right = v; else return; e.preventDefault(); };
@@ -92,7 +92,7 @@
     slider.addEventListener("input", () => { auto = false; hand = fromDial(+slider.value); });
     $("auto").addEventListener("click", () => { auto = !auto; if (!auto) hand = speed; });
     const round2 = (x) => { const p = Math.pow(10, Math.max(0, Math.floor(Math.log10(x)) - 1)); return Math.round(x / p) * p; };
-    const timeText = () => (show && show.slower && (show.stage === "a" || show.stage === "b") ? `${num(round2(show.slower))}× slower` : speed <= 0 ? "Time stopped" : speed > FULL * .8 ? "Real time" : `${num(round2(FULL / speed))}× slower`);
+    const timeText = () => (show && show.slower && (show.stage === "a" || show.stage === "b") ? `${num(round2(show.slower))}배 느리게` : speed <= 0 ? "시간 정지" : speed > FULL * .8 ? "실시간" : `${num(round2(FULL / speed))}배 느리게`);
 
     // ---- sound -------------------------------------------------------------------------------
 
@@ -106,7 +106,7 @@
         try { ac = new (window.AudioContext || window.webkitAudioContext)(); osc = ac.createOscillator(); osc.type = "square"; vol = ac.createGain(); vol.gain.value = 0; osc.connect(vol).connect(ac.destination); osc.start(); } catch (e) { soundOn = false; }
       }
       if (on) wake(); else if (ac) setTimeout(() => { if (!soundOn) ac.suspend().catch(() => {}); }, 80);      // and the phone sees that it is quiet
-      $("sound").setAttribute("aria-pressed", soundOn); $("sound").textContent = soundOn ? "Sound on" : "Sound off";
+      $("sound").setAttribute("aria-pressed", soundOn); $("sound").textContent = soundOn ? "소리 켜짐" : "소리 꺼짐";
     }
     $("sound").addEventListener("click", () => { asked = true; setSound(!soundOn); });
     function beep() {
@@ -152,7 +152,7 @@
     // ---- choosing a gate ---------------------------------------------------------------------
 
     let pick = -1, hover = -1, near = F.home;
-    const title = (g) => { const n = nl.name[g]; return n ? n[0].toUpperCase() + n.slice(1) : `Gate ${num(g)}`; };
+    const title = (g) => { const n = nl.name[g]; return n ? n[0].toUpperCase() + n.slice(1) : `게이트 ${num(g)}`; };
     const choose = (g) => { pick = g; if (g < 0) roomy = -1; };
     let roomy = -1;                           // the chosen gate that already has a clear view
     /** Slide the view if the chosen gate has ended up behind one of the panels. */
@@ -289,8 +289,8 @@
       stopShow(); choose(-1);
       if (sim.broken.size) mend();
       const r = rides.find();
-      if (!r) { note = ["Nothing to follow yet", "The chip has to be running and drawing. Give it a second, then try again."]; return; }
-      const me = (show = { kind: "ride", r, stage: "fly", at: 0, t: 0, note: ["Follow a signal", "Going to where every beat begins. From here to one pixel on the screen, gate by gate."] });
+      if (!r) { note = ["아직 따라갈 신호가 없어요", "칩이 작동하고 화면을 그리는 중이어야 해요. 잠시 뒤 다시 시도하세요."]; return; }
+      const me = (show = { kind: "ride", r, stage: "fly", at: 0, t: 0, note: ["신호 따라가기", "클록 신호의 시작점으로 이동해요. 여기서부터 화면의 한 픽셀까지 게이트를 하나씩 따라가요."] });
       forced = 0;
       const plan = (nodes) => {
         const wires = [], T = [0]; let i = 0;
@@ -309,17 +309,17 @@
       await later(F.calm ? .5 : .9); if (!live()) return;
       me.stage = "a"; me.from = r.start;
       if (!(await until(() => me.at >= r.choose.length - 1))) return;
-      me.stage = "wait"; me.at = 0; me.note = ["Second half of the beat", `${r.choose.length - 1} gates, one after another, just to select the right byte. Now the clock falls, and that means: write it down.`]; forced = 0;
+      me.stage = "wait"; me.at = 0; me.note = ["클록의 두 번째 단계", `게이트 ${r.choose.length - 1}개를 거쳐 바이트 하나를 골랐어요. 이제 클록이 내려가므로 값을 기록할 차례예요.`]; forced = 0;
       if (!(await until(() => false || performance.now() > (me.w = me.w || performance.now() + 3600)))) return;
       const first = r.write[0], mark = r.start + r.choose.length; forced = 34;
       if (!(await until(() => sim.when[first] > mark))) return;
-      me.stage = "b"; me.from = sim.when[first]; me.note = ["One latch, four gates", "The byte opens and the new value rushes in. The four gates hold each other in place from now on."];
+      me.stage = "b"; me.from = sim.when[first]; me.note = ["래치 하나, 게이트 넷", "바이트가 열리면 새 값이 들어와요. 그다음부터는 게이트 넷이 상태를 유지해요."];
       if (!(await until(() => me.at >= r.write.length - 1))) return;
-      me.stage = "end"; forced = 0; me.note = ["Pixel lit", `${r.choose.length + r.write.length - 1} gates passed it on, and all of it happened within one beat of the clock. The chip gets through 7,200 beats a second.`];
+      me.stage = "end"; forced = 0; me.note = ["픽셀이 켜졌어요", `게이트 ${r.choose.length + r.write.length - 1}개를 거쳤지만 클록 한 주기 안에 끝났어요. 이 칩에는 1초에 7,200주기가 돌아요.`];
       await later(1.6); if (!live()) return;
       const P = L.blocks.picture; await F.to({ x: P.x + P.w / 2, y: P.y + P.h / 2, h: Math.max(P.h * 1.28, (P.w * 1.15) / F.aspect) }, 3); if (!live()) return;
       forced = 14; await until(() => false || performance.now() > (me.z = me.z || performance.now() + 5200)); if (!live()) return;
-      stopShow(); note = ["That was one pixel", "Back at full speed. Everything you see on the screen gets there this way."];
+      stopShow(); note = ["픽셀 하나가 이렇게 바뀌어요", "원래 속도로 돌아왔어요. 화면의 모든 픽셀이 같은 방식으로 바뀌어요."];
     }
     /** Keep the camera and the lit trail in step with the signal. */
     function rideFrame() {
@@ -328,8 +328,8 @@
       s.at = u; forced = u >= p.nodes.length - 1 ? 0 : 1 / Math.max(.05, p.T[i + 1] - p.T[i]) * (k === "b" ? .55 : 1);
       const t = p.T[i] + (u - i) * (p.T[i + 1] - p.T[i]);
       if (!F.calm) Object.assign(cam, p.cam(t));
-      if (k === "a") { const b = nl.block[p.nodes[Math.min(p.nodes.length - 1, i + 1)]] || "clock"; if (b !== s.block || !s.said) { s.block = b; s.said = true; s.note = [(NN.blockNames[b] || ["The way in"])[0], NN.rideWords[b] || ""]; } s.count = `Gate ${i + 1} of ${p.nodes.length + s.r.write.length - 1}`; }
-      else s.count = `Gate ${s.r.choose.length + i + 1} of ${s.r.choose.length + p.nodes.length - 1}`;
+      if (k === "a") { const b = nl.block[p.nodes[Math.min(p.nodes.length - 1, i + 1)]] || "clock"; if (b !== s.block || !s.said) { s.block = b; s.said = true; s.note = [(NN.blockNames[b] || ["신호 입구"])[0], NN.rideWords[b] || ""]; } s.count = `게이트 ${i + 1} / ${p.nodes.length + s.r.write.length - 1}`; }
+      else s.count = `게이트 ${s.r.choose.length + i + 1} / ${s.r.choose.length + p.nodes.length - 1}`;
     }
 
     function mend() { sim.repairAll(); fault = null; still = 0; test = null; M.reset(); }
@@ -355,10 +355,10 @@
       faultNo = (faultNo + 1) % NN.faults.length;
       const f = NN.faults[faultNo], g = nl.name.indexOf(f.net), back = outside() || cam.e > 9000 ? 0 : 2;
       const snap = () => { if (f.fresh) M.reset(); breakGate(g, f.v); fault = { ...f, gate: g }; F.jolt = 1; };
-      const intro = ["Break a gate", "Picking one gate out of " + num(info.gates) + ". From now on its output is stuck."];
+      const intro = ["게이트 고장 내기", "전체 게이트 중 하나를 고르는 중: " + num(info.gates) + "개. 이제 이 게이트의 출력은 고정돼요."];
       if (quick || F.calm) {
         // a clean game first, so that the damage on screen is all this gate's doing
-        const me = (show = { kind: "again", note: quick ? ["As good as new", "All gates repaired. Now for a different one."] : intro });
+        const me = (show = { kind: "again", note: quick ? ["수리 완료", "게이트를 모두 수리했어요. 이제 다른 게이트를 살펴봐요."] : intro });
         M.reset(); if (F.calm && !quick) go(back);
         await later(1.7); if (show !== me) return;
         show = null; snap(); return;
@@ -383,9 +383,9 @@
     const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
     const act = (id, text, fn, cls) => { const b = el("button", cls || "", text); b.type = "button"; b.id = id; b.addEventListener("click", fn); return b; };
     let lamps = null, counter = null, finding = null;
-    const stuck = (g, v) => ({ t: `${title(g)}, stuck ${v ? "on" : "off"}`, p: why.job(g) });
+    const stuck = (g, v) => ({ t: `${title(g)}: ${v ? "켜짐" : "꺼짐"} 고정`, p: why.job(g) });
     const found = () => { const box = el("div", "finding"); finding = [el("p", "state"), el("p")]; finding[0].setAttribute("aria-live", "off"); box.append(...finding); return box; };
-    const visit = (g) => act("where", "Show me the gate", () => { choose(g); F.to({ x: L.gx[g] + 5, y: L.gy[g] + 6, h: 90 / Math.min(1, F.aspect) }); });
+    const visit = (g) => act("where", "게이트 보기", () => { choose(g); F.to({ x: L.gx[g] + 5, y: L.gy[g] + 6, h: 90 / Math.min(1, F.aspect) }); });
 
     /** Decide what the panel should say, as a key and a way to fill it. */
     function words() {
@@ -394,34 +394,34 @@
       if (pick >= 0) return card(pick);
       if (fault && h > 1050 && !(show && show.kind === "tour")) {
         const stuck = still > 260;
-        return { key: "fault" + faultNo + stuck, t: fault.title, p: fault.text + (stuck ? " Now the program has lost its way and stopped." : ""), acts: () => [act("another", "Break another", () => breakOne(true)), visit(fault.gate)] };
+        return { key: "fault" + faultNo + stuck, t: fault.title, p: fault.text + (stuck ? " 프로그램이 경로를 벗어나 멈췄어요." : ""), acts: () => [act("another", "다른 게이트 고장 내기", () => breakOne(true)), visit(fault.gate)] };
       }
       if (test && h > 1050 && !show) { const { g, v } = test; return { key: "test" + test.id, ...stuck(g, v), extra: found, acts: () => [visit(g)] }; }
-      if (sim.broken.size && h > 1050 && !show) return { key: "mine" + sim.broken.size + (still > 260), t: sim.broken.size === 1 ? "One broken gate" : `${sim.broken.size} broken gates`, p: still > 260 ? "The game has stopped. Not every gate can be missed." : "And the game still runs, more or less." };
+      if (sim.broken.size && h > 1050 && !show) return { key: "mine" + sim.broken.size + (still > 260), t: sim.broken.size === 1 ? "고장 난 게이트 1개" : `고장 난 게이트 ${sim.broken.size}개`, p: still > 260 ? "게임이 멈췄어요. 하나만 고장 나도 게임이 멈출 수 있어요." : "그래도 게임은 어느 정도 돌아가요." };
       if (note) return { key: "note" + note[0], t: note[0], p: note[1] };
-      if (outside()) return played ? { key: "playing", t: "", p: "" } : { key: "idle" + tourDone, t: tourDone ? "And that is one pixel" : "It is playing itself", p: matchMedia("(pointer: coarse)").matches ? `Press the red buttons ${NN.game.hint}.` : `Press ← and → or the red buttons ${NN.game.hint}.` };
+      if (outside()) return played ? { key: "playing", t: "", p: "" } : { key: "idle" + tourDone, t: tourDone ? "픽셀 하나가 이렇게 바뀌어요" : "게임이 자동으로 실행 중이에요", p: matchMedia("(pointer: coarse)").matches ? `${NN.game.hint} 빨간 버튼을 누르세요.` : `${NN.game.hint} ← → 방향키나 빨간 버튼을 누르세요.` };
       if (h > 4600) return { key: "board", t: NN.levels[1].title, p: NN.levels[1].text };
       if (h > 1050) return { key: "chip", t: NN.levels[2].title, p: NN.levels[2].text };
-      if (h > 75) { const b = F.blockAt(cam.x, cam.y); return b ? { key: "block" + b, t: NN.blockNames[b][0], p: NN.blockNames[b][1] } : { key: "between", t: "Wires", p: "Five metres of metal in two layers. Bright wires carry a one, dark wires a zero." }; }
+      if (h > 75) { const b = F.blockAt(cam.x, cam.y); return b ? { key: "block" + b, t: NN.blockNames[b][0], p: NN.blockNames[b][1] } : { key: "between", t: "배선", p: "총 5m의 금속 배선이 두 층에 놓여 있어요. 밝은 선은 1을, 어두운 선은 0을 전달해요." }; }
       if (h > 12) return { key: "gate", t: NN.levels[4].title, p: NN.levels[4].text };
       const c = F.channelNear(cam.x, cam.y), p = c && c.i < 2, on = c && conducts(c);
-      if (h > 1.1) return { key: "tran" + p + on, t: "A transistor", p: p ? "A switch with no moving parts. This kind lets current through when the red strip across it is off." : "A switch with no moving parts. This kind lets current through when the red strip across it is on.", state: on ? "Open to current right now" : "Shut right now" };
-      return { key: "atoms" + p + on, state: on ? "Transistor on, they are crossing" : "Transistor off, hardly any now", t: NN.levels[6].title, p: p ? "A perfect crystal, each atom held by four others. The warm sparks are holes, places where an electron is missing. They carry the current here." : NN.levels[6].text };
+      if (h > 1.1) return { key: "tran" + p + on, t: "트랜지스터", p: p ? "움직이는 부품이 없는 스위치예요. 이 종류는 빨간 제어 전극이 꺼졌을 때 전류가 흘러요." : "움직이는 부품이 없는 스위치예요. 이 종류는 빨간 제어 전극이 켜졌을 때 전류가 흘러요.", state: on ? "현재 전류가 흐름" : "현재 전류가 차단됨" };
+      return { key: "atoms" + p + on, state: on ? "트랜지스터 켜짐: 전하가 이동해요" : "트랜지스터 꺼짐: 전하가 거의 이동하지 않아요", t: NN.levels[6].title, p: p ? "각 원자가 이웃 원자 넷과 결합한 결정이에요. 따뜻한 빛의 점은 전자가 비어 있는 자리인 정공이에요. 이곳에서는 정공이 전류를 운반해요." : NN.levels[6].text };
     }
     const conducts = (c) => { const g = c.gate, A = sim.val[sim.a[g]], B = sim.val[sim.b[g]]; return !!(c.i === 0 ? !A : c.i === 1 ? !B : c.i === 2 ? A : B); };
 
     function card(g) {
       const inv = nl.a[g] === nl.b[g], jam = sim.broken.get(g), mine = test && test.g === g;
       return {
-        key: "card" + g + jam + (mine ? test.id : ""), t: title(g), p: inv ? `Both inputs are tied together, so it turns a one into a zero and back. ${why.job(g)}` : `${why.job(g)} Its output goes to ${sim.first[g + 1] - sim.first[g]} other gate${sim.first[g + 1] - sim.first[g] === 1 ? "" : "s"}.`,
+        key: "card" + g + jam + (mine ? test.id : ""), t: title(g), p: inv ? `두 입력이 서로 연결되어 있어서 1은 0으로, 0은 1로 바꿔요. ${why.job(g)}` : `${why.job(g)} 출력은 다른 게이트 ${sim.first[g + 1] - sim.first[g]}개로 전달돼요.`,
         ...(jam === undefined ? {} : stuck(g, jam)),
         extra: () => {
-          const t = el("table"), head = el("tr"); for (const s of inv ? ["In", "Out"] : ["A", "B", "Out"]) head.append(el("th", "", s)); t.append(head); lamps = [];
+          const t = el("table"), head = el("tr"); for (const s of inv ? ["입력", "출력"] : ["A", "B", "출력"]) head.append(el("th", "", s)); t.append(head); lamps = [];
           for (const [a, b] of inv ? [[0, 0], [1, 1]] : [[0, 0], [0, 1], [1, 0], [1, 1]]) { const tr = el("tr"); const out = jam ?? 1 - (a & b); for (const v of inv ? [a, out] : [a, b, out]) tr.append(el("td", v ? "one" : "", v)); t.append(tr); lamps.push([tr, a, b, g]); }
           if (!mine) return t;
           const both = el("div"); both.append(t, found()); return both;
         },
-        acts: () => [...[1, 0].filter((v) => v !== jam).map((v) => act("jam" + v, v ? "Jam it on" : "Jam it off", () => { breakGate(g, v); fault = null; })), ...(jam !== undefined ? [act("mend", "Repair", () => mend(), "main")] : []), act("close", "Close", () => choose(-1), "small")],
+        acts: () => [...[1, 0].filter((v) => v !== jam).map((v) => act("jam" + v, v ? "켜진 채로 고정" : "꺼진 채로 고정", () => { breakGate(g, v); fault = null; })), ...(jam !== undefined ? [act("mend", "수리", () => mend(), "main")] : []), act("close", "닫기", () => choose(-1), "small")],
       };
     }
 
@@ -439,16 +439,16 @@
         if (outside()) measure();
       }
       if (finding && test) {
-        const { r, text } = test, s = r ? r.beats / NN.Machine.HZ : 0, later = text && still > 260 && r.moved > r.beats - 1.5 * NN.Machine.HZ ? " By now it has stopped." : "";
-        const copy = sim.broken.size > 1 ? "a copy without it" : "a healthy copy";
-        const a = `${s.toFixed(1)} s next to ${copy}`, b = text ? text + later : "Comparing them, gate by gate.";
+        const { r, text } = test, s = r ? r.beats / NN.Machine.HZ : 0, later = text && still > 260 && r.moved > r.beats - 1.5 * NN.Machine.HZ ? " 이제는 작동을 멈췄어요." : "";
+        const copy = sim.broken.size > 1 ? "해당 고장만 제외한 칩" : "정상 칩";
+        const a = `${copy}과 ${s.toFixed(1)}초 비교`, b = text ? text + later : "게이트별로 비교 중이에요.";
         if (finding[0].textContent !== a) finding[0].textContent = a; if (finding[1].textContent !== b) finding[1].textContent = b;
       }
       if (counter && show) { const t = show.count || ""; if (counter.textContent !== t) counter.textContent = t; }
       if (lamps) for (const [tr, a, b, g] of lamps) { const on = sim.val[nl.a[g]] === a && sim.val[nl.b[g]] === b; if (tr.classList.contains("now") !== on) tr.classList.toggle("now", on); }
     }
 
-    const SIZES = [[.055, "about the size of a matchbox"], [.0065, "about the size of a ladybird"], [.0009, "about the size of a grain of sand"], [.000085, "about the width of a hair"], [.0000125, "a little more than a red blood cell"], [.0000012, "about the size of a bacterium"], [1e-7, "about the size of a virus"], [2.6e-9, "a little more than the width of DNA"]];
+    const SIZES = [[.055, "성냥갑 정도"], [.0065, "무당벌레 정도"], [.0009, "모래알 정도"], [.000085, "머리카락 굵기 정도"], [.0000125, "적혈구보다 조금 큼"], [.0000012, "세균 정도"], [1e-7, "바이러스 정도"], [2.6e-9, "DNA 너비보다 조금 큼"]];
     const metres = (m) => { const [u, k] = m >= .001 ? ["mm", 1e3] : m >= 1e-6 ? ["µm", 1e6] : ["nm", 1e9], v = m * k; return `${v >= 100 ? round2(v) : v >= 10 ? Math.round(v) : v.toFixed(1)} ${u}`; };
     let headSeen = 1;
     const put = (id, text) => { const e = $(id); if (e.textContent !== text) e.textContent = text; };
@@ -460,14 +460,14 @@
       if (seen !== headSeen) { headSeen = seen; head.opacity = seen < 1 ? seen : ""; head.visibility = seen > 0 ? "" : "hidden"; }
       const n = cam.e > 1.1 ? Math.round(d) : 6; stops.forEach((b, i) => { const on = i === n; if ((b.getAttribute("aria-current") === "step") !== on) on ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"); });
       const m = cam.h / MM / 1000, like = SIZES.find(([s]) => m / s < 1.5 && m / s > .6);
-      const size = place === "outside" ? "Scroll or pinch to go inside" : `${metres(m)} from top to bottom` + (like ? `, ${like[1]}` : "");
+      const size = place === "outside" ? "스크롤하거나 두 손가락을 벌려 확대하세요" : `화면 높이 ${metres(m)}` + (like ? `, ${like[1]}` : "");
       put("size", size); depth.setAttribute("aria-valuetext", `${NN.levels[n].name}, ${size}`);
       const tt = timeText(); put("speedtext", tt); slider.setAttribute("aria-valuetext", tt);
       if (document.activeElement !== slider) slider.value = toDial(speed);
       const pressed = String(auto && forced === null); if ($("auto").getAttribute("aria-pressed") !== pressed) $("auto").setAttribute("aria-pressed", pressed);
-      put("dive", show && show.kind === "tour" ? "Stop the tour" : place === "outside" ? "Take me inside" : "Back to the game");
-      put("ride", show && show.kind === "ride" ? "Stop following" : "Follow a signal");
-      put("break", sim.broken.size ? "Repair the chip" : "Break a gate"); $("break").classList.toggle("alarm", sim.broken.size > 0);
+      put("dive", show && show.kind === "tour" ? "둘러보기 중지" : place === "outside" ? "안쪽 둘러보기" : "게임으로 돌아가기");
+      put("ride", show && show.kind === "ride" ? "따라가기 중지" : "신호 따라가기");
+      put("break", sim.broken.size ? "칩 수리" : "게이트 고장 내기"); $("break").classList.toggle("alarm", sim.broken.size > 0);
     }
 
     // ---- the loop ----------------------------------------------------------------------------------
@@ -475,7 +475,7 @@
     const born = performance.now();
     let last = performance.now(), slowFor = 0, dim = 0, dead = false, frame = 0, hashOld = 0;
     const g2 = $("screen").getContext("2d"), img = g2.createImageData(32, 32), st = { sim, pick: -1, hover: -1, near: -1, dim: 0, time: 0 };
-    view.addEventListener("webglcontextlost", (e) => { e.preventDefault(); dead = true; app.dataset.ready = "lost"; $("boottext").textContent = "The graphics stopped. One moment."; setTimeout(() => { $("boottext").textContent = "The graphics stopped. Reload the page to start again."; }, 8000); });
+    view.addEventListener("webglcontextlost", (e) => { e.preventDefault(); dead = true; app.dataset.ready = "lost"; $("boottext").textContent = "그래픽이 멈췄어요. 잠시만 기다리세요."; setTimeout(() => { $("boottext").textContent = "그래픽이 멈췄어요. 페이지를 새로고침해 다시 시작하세요."; }, 8000); });
     view.addEventListener("webglcontextrestored", () => location.reload());
 
     function tick() {
@@ -549,5 +549,5 @@
     tick();
   }
 
-  start().catch((e) => { console.error(e); app.dataset.ready = "lost"; $("boottext").textContent = "Something went wrong while switching on. Reload the page to try again."; });
+  start().catch((e) => { console.error(e); app.dataset.ready = "lost"; $("boottext").textContent = "전원을 켜는 중 문제가 생겼어요. 페이지를 새로고침해 다시 시도하세요."; });
 })();

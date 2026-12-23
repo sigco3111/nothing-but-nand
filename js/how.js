@@ -7,7 +7,7 @@
   NN.how = function (M, info, act) {
     const $ = (id) => document.getElementById(id), box = $("how"), nl = info.nl, val = M.sim.val;
 
-    const say = { gates: nl.a.length - nl.nPins, words: info.word.length, same: 0, game: NN.game.name === "Snake" ? "snake game" : "brick game", other: NN.game.name === "Snake" ? "Bricks" : "Snake", thing: NN.game.name === "Snake" ? "snake" : "ball" };
+    const say = { gates: nl.a.length - nl.nPins, words: info.word.length, same: 0, game: NN.game === NN.games.snake ? "스네이크" : "벽돌깨기", other: NN.game === NN.games.snake ? "벽돌깨기" : "스네이크", thing: NN.game === NN.games.snake ? "뱀" : "공" };
     for (let g = nl.nPins; g < nl.a.length; g++) if (nl.block[g] !== "program") say.same++;
     for (const e of box.querySelectorAll("[data-say]")) { const v = say[e.dataset.say]; e.textContent = typeof v === "number" ? v.toLocaleString("en") : v; }
 
@@ -16,7 +16,7 @@
     const show = () => {
       const A = on(a), B = on(b), out = !(A && B);
       $("try").classList.toggle("a", A); $("try").classList.toggle("b", B); $("try").classList.toggle("out", out);
-      $("try-says").textContent = out ? (A || B ? `Only ${A ? "A" : "B"} is on, so the light is on.` : "Both are off, so the light is on.") : "Both are on, so the light is off.";
+      $("try-says").textContent = out ? (A || B ? `${A ? "A" : "B"}만 켜져 있어서 불이 켜져 있어요.` : "둘 다 꺼져 있어서 불이 켜져 있어요.") : "둘 다 켜져 있어서 불이 꺼져 있어요.";
     };
     for (const x of [a, b]) x.addEventListener("click", () => { x.setAttribute("aria-pressed", !on(x)); show(); });
     show();

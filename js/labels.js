@@ -1,7 +1,7 @@
 // Lettering: names engraved on the chip, the program listing, and marks round a picked gate.
 (function (root) {
   const NN = (root.NN = root.NN || {});
-  const MONO = '"Martian Mono", ui-monospace, monospace', PIXEL = 'Handjet, ui-monospace, monospace';
+  const MONO = '"Martian Mono", "Noto Sans KR", ui-monospace, monospace', PIXEL = 'Handjet, "Noto Sans KR", ui-monospace, monospace';
   const ease = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
   class Labels {
@@ -58,7 +58,7 @@
 
       // the maker's print on the chip's case
       const ca = ease(34000, 24000, cam.e) * ease(2600, 5200, h);
-      if (ca > .01) for (const [x, y, t, z] of [[-12.9, -.3, "NN-" + this.info.gates, 1040], [-12.9, 2.1, "ONE PART ONLY", 560], [12.9, -.3, "NAND", 1040], [12.9, 2.1, "2026", 560]]) this.flat(cam, L.W / 2 + x * 400, L.H / 2 + y * 400, t, z, `rgba(58,52,58,${.86 * ca})`, "center", PIXEL, 600, 384);
+      if (ca > .01) for (const [x, y, t, z] of [[-12.9, -.3, "NN-" + this.info.gates, 1040], [-12.9, 2.1, "부품은 한 종류", 560], [12.9, -.3, "NAND", 1040], [12.9, 2.1, "2026", 560]]) this.flat(cam, L.W / 2 + x * 400, L.H / 2 + y * 400, t, z, `rgba(58,52,58,${.86 * ca})`, "center", PIXEL, 600, 384);
       if (st.trail) this.trail(cam, st.trail, k, st.time);
       if (h > 9000) return;
 
@@ -76,7 +76,7 @@
         const m = L.mark;
         const metal = `rgba(205,190,222,${.9 * a})`;
         this.flat(cam, m.x + m.w / 2, m.y + m.h * .53, "NOTHING BUT NAND", 118, metal, "center", PIXEL, 700);
-        this.flat(cam, m.x + m.w / 2, m.y + m.h * .74, `${this.info.gates.toLocaleString("en-US")} GATES, ${(this.info.gates * 4).toLocaleString("en-US")} TRANSISTORS`, 37, metal, "center", PIXEL, 500);
+        this.flat(cam, m.x + m.w / 2, m.y + m.h * .74, `${this.info.gates.toLocaleString("en-US")}개 게이트 · ${(this.info.gates * 4).toLocaleString("en-US")}개 트랜지스터`, 37, metal, "center", PIXEL, 500);
       }
 
       // the program, one instruction beside each word line
@@ -108,9 +108,9 @@
       const ga = ease(11, 17, ppu / k) * ease(7, 13, h) * quiet;
       if (ga > .01 && st.near >= 0) {
         const n = st.near, x = L.gx[n], y = L.gy[n], nl = this.info.nl, inv = nl.a[n] === nl.b[n], ink = (o) => `rgba(255,255,255,${o * ga})`;
-        this.flat(cam, x + .25, y + .66, "supply", .62, ink(.9), "left"); this.flat(cam, x + .25, y + 11.8, "ground", .62, ink(.75), "left");
-        this.flat(cam, x + (inv ? 2.75 : 2.62), y + 1.55, inv ? "in" : "A", .62, ink(.95), "left"); if (!inv) this.flat(cam, x + 5.62, y + 1.55, "B", .62, ink(.95), "left");
-        this.flat(cam, x + 5.1, y + 5.5, "output", .62, st.sim.val[n] ? `rgba(20,16,30,${.9 * ga})` : ink(.95), "left", MONO, 700);
+        this.flat(cam, x + .25, y + .66, "전원", .62, ink(.9), "left"); this.flat(cam, x + .25, y + 11.8, "접지", .62, ink(.75), "left");
+        this.flat(cam, x + (inv ? 2.75 : 2.62), y + 1.55, inv ? "입력" : "A", .62, ink(.95), "left"); if (!inv) this.flat(cam, x + 5.62, y + 1.55, "B", .62, ink(.95), "left");
+        this.flat(cam, x + 5.1, y + 5.5, "출력", .62, st.sim.val[n] ? `rgba(20,16,30,${.9 * ga})` : ink(.95), "left", MONO, 700);
       }
 
       // and inside one transistor
@@ -119,8 +119,8 @@
         const i = c.i, x = L.gx[c.gate], y = L.gy[c.gate], top = i < 2, ink = `rgba(255,255,255,${.92 * ta})`;
         const side = (j) => (j === 1 ? [4.5, top ? 2.25 : 9.7] : [j ? 8.05 : 1.65, top ? 4.2 : 9.02]);
         const [a, b] = i % 2 ? [side(1), side(2)] : [side(0), side(1)];
-        this.flat(cam, x + a[0], y + a[1], "one side", .15, ink, "center"); this.flat(cam, x + b[0], y + b[1], "other side", .15, ink, "center");
-        this.flat(cam, x + (i % 2 ? 6 : 3), y + (top ? 1.6 : 8.5), "strip", .15, ink, "center");
+        this.flat(cam, x + a[0], y + a[1], "한쪽", .15, ink, "center"); this.flat(cam, x + b[0], y + b[1], "다른 쪽", .15, ink, "center");
+        this.flat(cam, x + (i % 2 ? 6 : 3), y + (top ? 1.6 : 8.5), "전극", .15, ink, "center");
       }
     }
   }
