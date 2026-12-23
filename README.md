@@ -1,185 +1,75 @@
-<h1 align="center">Nothing but NAND</h1>
+# NAND만으로 (Nothing but NAND)
 
-<p align="center">
-  <b>A working computer inside your browser, built from 12,989 copies of one tiny switch.</b><br>
-  It plays a game. You can zoom in until you see the atoms.
-</p>
+NAND 게이트만 연결해서 만든 8비트 컴퓨터를 브라우저에서 직접 살펴보는 게임 겸 회로 시각화입니다. 같은 프로세서로 **벽돌깨기**와 **스네이크**를 실행하고, 기판에서 게이트나 실리콘 원자까지 확대할 수 있습니다. 애니메이션이 아니라 실제로 시뮬레이션 중인 칩의 상태가 화면에 반영됩니다.
 
-<p align="center">
-  <a href="https://nand.sebthe.dev"><b>Play it live</b></a> ·
-  <a href="#things-to-try">Things to try</a> ·
-  <a href="#how-it-works">How it works</a> ·
-  <a href="#write-your-own-program">Write your own program</a>
-</p>
+- 원작: [Rektoooooo/nothing-but-nand](https://github.com/Rektoooooo/nothing-but-nand) · [영어판 플레이](https://nand.sebthe.dev/) · [원본 README](README.en.md)
+- 한국어판: 메뉴, 조작 안내, 회로 설명, NAND 실험, 신호 추적, 고장 진단을 번역했습니다. 명령어, 회로 내부 식별자와 제작자 표기는 원본을 유지합니다.
 
-<p align="center">
-  <a href="https://github.com/Rektoooooo/nothing-but-nand/actions/workflows/tests.yml"><img src="https://github.com/Rektoooooo/nothing-but-nand/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
-  <img src="https://img.shields.io/badge/dependencies-0-f5c117" alt="No dependencies">
-  <img src="https://img.shields.io/badge/build%20step-none-f5c117" alt="No build step">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
-</p>
+## 한국어판 실행 화면 (PC)
 
-<p align="center">
-  <a href="https://nand.sebthe.dev"><img src="docs/images/zoom.webp" width="800" alt="Zooming from a yellow handheld console into its circuit board, the chip, the logic, one gate, one transistor and the silicon atoms, while the game keeps running"></a>
-</p>
+| 벽돌깨기 | NAND 진리표와 실시간 게이트 |
+| --- | --- |
+| ![빨간 버튼 두 개와 벽돌깨기 화면을 보여 주는 노란 배경의 게임기](nand-console-ko.jpg) | ![두 입력을 켰을 때 출력 불이 꺼진 NAND 실험과 실시간 칩 상태](nand-lab-ko.jpg) |
 
-## What is this?
+![데이터선 하나를 켜진 채로 고정했을 때 나타나는 세로줄과 한국어 설명](nand-fault-ko.jpg)
 
-In a normal browser game, the page's code moves the ball. Here the code only does one job: it turns tiny switches on and off. The switches are wired up as a computer, and that computer moves the ball.
+## 조작법
 
-Every switch is a **NAND gate**: two inputs, one output, and the output goes off only when both inputs are on. Four of them can remember one bit. Nine can do one step of an addition. 12,989 of them make an 8-bit processor, its memory, its screen memory and the program it runs.
+| 동작 | 조작 |
+| --- | --- |
+| 게임 직접 조작 | PC에서는 `←` / `→`, 터치 화면에서는 게임기의 빨간 버튼 두 개 |
+| 게임 바꾸기 | `스네이크 하기` 또는 `벽돌깨기 하기`. 하드웨어 구성이 다시 만들어집니다. |
+| 회로 쪽으로 확대 | 마우스 휠, 두 손가락 확대, 깊이 슬라이더 또는 `안쪽 둘러보기` |
+| NAND 동작 확인 | `어떻게 작동하나요?`에서 입력 A와 B의 네 가지 조합을 시험 |
+| 고장 시험 | `게이트 고장 내기`로 시나리오 시작, `칩 수리`로 복구. 확대 후 개별 게이트도 선택할 수 있습니다. |
+| 신호 관찰 | `신호 따라가기`로 클록에서 화면 메모리까지 추적. 속도 조절로 느리게 관찰할 수 있습니다. |
 
-Nothing on the way down is a video. The lights you see on the chip are the real state of the simulation at that moment, and the bricks on the screen are the same bricks you find in the chip's memory.
+## 구현된 시스템 상세
 
-## Things to try
+### 게임과 CPU
 
-<table>
-  <tr>
-    <td width="50%" valign="top"><img src="docs/images/chip.webp" alt="The whole chip: the program on the left, the picture memory with the bricks in it on the right"><br><sub><b>Go inside.</b> Scroll or pinch. The picture memory really holds the picture.</sub></td>
-    <td width="50%" valign="top"><img src="docs/images/logic.webp" alt="The arithmetic block with glowing wires, slowed down 15,000 times"><br><sub><b>Slow down time.</b> From real time to one gate after another.</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><img src="docs/images/follow-a-signal.webp" alt="A glowing trail running from gate to gate through the clock block"><br><sub><b>Follow a signal.</b> From one beat of the clock to one pixel, through every gate on the way.</sub></td>
-    <td width="50%" valign="top"><img src="docs/images/broken-gate.webp" alt="The console with a garbled screen, and a box that explains what the jammed gate does"><br><sub><b>Break a gate.</b> Jam any switch and the page works out what it did to the game.</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><img src="docs/images/gate.webp" alt="A row of NAND gates in three dimensions, with one gate's inputs, output, supply and ground labelled"><br><sub><b>One gate.</b> Four transistors each, 51,956 in all.</sub></td>
-    <td width="50%" valign="top"><img src="docs/images/atoms.webp" alt="A silicon crystal with bright electrons moving through it"><br><sub><b>The bottom.</b> Electrons cross the crystal only while that transistor is on.</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><img src="docs/images/snake.webp" alt="Snake running on the same console"><br><sub><b>Play Snake.</b> <a href="https://nand.sebthe.dev/?snake">Another program</a>, the same processor.</sub></td>
-    <td width="50%" valign="top"><img src="docs/images/triangle.webp" alt="Sierpinski's triangle on the console's screen"><br><sub><b><a href="#write-your-own-program">Write your own.</a></b> 25 instructions drew this.</sub></td>
-  </tr>
-</table>
+- CPU는 **8비트 레지스터 8개**, 주소 카운터, 제어부, 산술 논리 회로 및 상태 플래그로 구성됩니다. 16비트 명령을 해석하여 클록 주기마다 한 명령을 실행합니다.
+- 벽돌깨기는 **239개 명령**, 스네이크는 **249개 명령**을 사용합니다. 프로그램 자체도 NAND 회로로 구성하므로 게임을 바꾸면 프로그램 영역을 새로 배선합니다. 비프로그램 영역은 두 게임에서 NAND 게이트 **10,222개**가 같습니다.
+- 화면은 **32×32**의 픽셀로 이루어져 있습니다. 행당 4바이트, 총 **128바이트**가 화면 메모리에 대응합니다. 스네이크는 16바이트 작업 메모리에 몸통 전체를 저장하지 않고 기존 화면을 읽습니다.
+- 주소 `0xC0`을 읽으면 버튼 상태를 얻고 같은 주소에 쓰면 소리 출력이 바뀝니다. 버튼, 소리, 클록 자체는 칩 외부의 브라우저 코드가 담당합니다.
 
-It works on phones too:
+### 신호 재생과 고장 관찰
 
-<p align="center">
-  <img src="docs/images/phone-console.webp" width="240" alt="The console on a phone">&nbsp;&nbsp;
-  <img src="docs/images/phone-chip.webp" width="240" alt="The chip on a phone">&nbsp;&nbsp;
-  <img src="docs/images/phone-gate.webp" width="240" alt="One gate on a phone">
-</p>
+- 클록은 실시간 기준 초당 **7,200주기**입니다. 속도를 낮추면 회로가 값을 계산하고 저장하는 두 단계를 따로 볼 수 있습니다.
+- `신호 따라가기`는 방금 켜진 픽셀의 실제 신호 기록을 거슬러 올라가 경로를 찾습니다. 그런 다음 배선을 따라 클록에서 픽셀까지 보여 줍니다.
+- 고장 모드는 게이트 하나의 출력을 `0`이나 `1`로 고정합니다. 별도 워커에서 같은 칩 상태로 비교를 시작해 픽셀 오류, 명령어 경로 이탈, 영향을 받은 게이트 수를 계산합니다. 개별 게이트의 역할 설명은 배선을 따라 만난 내부 신호 이름에서 가져옵니다.
+- 칩 안에 보이는 원자는 확대 단계를 설명하기 위한 그림입니다. 실제 소자의 전하 운동을 계산하는 물리 시뮬레이션은 아닙니다.
 
-## The numbers
+## 기술 상세
 
-| Part | Details |
-|---|---|
-| Processor | 8-bit, 8 registers, one instruction per clock cycle |
-| Clock | 7,200 cycles per second |
-| Memory | 128 bytes for the picture, 16 bytes for everything else |
-| Program | Bricks is 239 instructions, Snake is 249. The limit is 256 |
-| Gates | 12,989 with Bricks, 13,321 with Snake. 10,222 of them are the same in both |
-| Wiring | 65,954 pieces of wire on two layers of metal, placed and routed by the page while it loads |
-| Work | About 11.7 million gate flips for every second of play |
-| Code | About 4,000 lines of plain JavaScript |
+| 모듈 | 역할 |
+| --- | --- |
+| `js/asm.js`, `js/game.js`, `js/snake.js` | 두 게임의 어셈블리와 명령어 변환 |
+| `js/hdl.js`, `js/chip.js` | NAND 게이트 및 네트리스트 생성 |
+| `js/sim.js`, `js/machine.js` | 이벤트 기반 회로 시뮬레이션, 클록, 화면/버튼 경계 |
+| `js/layout.js` | 게이트 배치와 금속층 두 층의 배선 |
+| `js/gpu.js`, `js/outer.js`, `js/chipview.js`, `js/stage.js` | WebGL 2 렌더링 및 게임기/칩 보기 |
+| `js/ride.js`, `js/twin.js`, `js/why.js` | 신호 역추적, 병렬 고장 비교, 한국어 진단 문장 |
+| `js/words.js`, `js/how.js`, `js/labels.js` | 설명, 진리표 조작 및 캔버스 글자 |
 
-## How it works
+어셈블리를 직접 편집하려면 [명령어 명세](docs/isa.md)를 참고하세요. 회로 ID, 어셈블리와 레지스터 표기는 번역하지 않았습니다. WebGL 2가 꺼져 있다면 칩 내부 보기 대신 원작의 간단한 화면 모드로 실행됩니다.
 
-```mermaid
-flowchart TB
-  A["Game in assembly<br>js/game.js"] -->|js/asm.js| B["239 instructions"]
-  B -->|js/chip.js| C["12,989 NAND gates"]
-  C -->|js/layout.js| D["A place for every gate,<br>a path for every wire"]
-  C -->|js/sim.js| E["Live state<br>of every gate"]
-  D --> F["WebGL 2 picture"]
-  E --> F
-```
+## 로컬 실행과 확인 범위
 
-1. **The chip** is written out gate by gate in [`js/chip.js`](js/chip.js): adders, latches, registers, decoders. The program is wired in as gates too, so changing the game builds a new chip.
-2. **The simulator** in [`js/sim.js`](js/sim.js) knows one thing, NAND. It looks at the gates whose inputs just changed, works out their new outputs, and repeats.
-3. **The layout** in [`js/layout.js`](js/layout.js) gives every gate a place and routes every wire, without shorts. What you zoom into is that layout.
-4. **The picture** is drawn with WebGL 2 directly, no library, with one camera that goes from the whole console down to a few nanometers.
-
-"Follow a signal" isn't an animation. The simulator can record which flip caused which, so the page walks backwards from a pixel that just lit up until it arrives at the clock. "Break a gate" isn't scripted either: a second chip without the fault runs next to the broken one, and the page compares them beat by beat.
-
-Snake has only 16 bytes to work with, too few to remember a long snake. So the program reads its own body back from the picture.
-
-### What is real and what isn't
-
-The processor, the program, the picture memory and the scratch memory are all NAND gates. The world around the chip isn't: the clock, the reset, the two buttons, the frame tick, the screen glass and the speaker are ordinary code. The processor was designed for this project, so it isn't a copy of a real chip. The atoms are an illustration, not a physics simulation.
-
-## Run it yourself
-
-There is nothing to install or build:
+패키지 설치나 빌드 없이 이 저장소에서 아래 명령을 실행한 후 `http://localhost:4173`을 여세요.
 
 ```sh
-git clone https://github.com/Rektoooooo/nothing-but-nand.git
-cd nothing-but-nand
 python3 -m http.server 4173
 ```
-
-Then open http://localhost:4173.
-
-The live site is published from [its own repo](https://github.com/Rektoooooo/nand.sebthe.dev), with the same files.
-
-## Write your own program
-
-This one lights every pixel whose x and y have no bit in common, and Sierpinski's triangle comes out:
-
-```asm
-        MOV r2, #0        ; the byte of picture memory to fill
-next:   MOV r1, #0        ; its eight pixels
-        SHR r4, r2        ; y is the address divided by four
-        SHR r4, r4
-        MOV r3, r2        ; x of its last pixel
-        AND r3, #3
-        ADD r3, r3
-        ADD r3, r3
-        ADD r3, r3
-        OR  r3, #7
-pixel:  ADD r1, r1        ; make room for one more
-        MOV r0, r3
-        AND r0, r4        ; light it if x AND y is zero
-        JNZ dark
-        OR  r1, #1
-dark:   SUB r3, #1
-        MOV r0, r3
-        AND r0, #7
-        CMP r0, #7        ; all eight done?
-        JNZ pixel
-        ST  r1, [r2]
-        ADD r2, #1
-        CMP r2, #128      ; all 128 bytes done?
-        JNZ next
-stop:   JMP stop
-```
-
-Put it in place of the text in `NN.gameSource` in [`js/game.js`](js/game.js) and reload. The page builds a new chip around it, with 10,565 gates this time.
-
-The screen is 32 by 32 pixels and lives at addresses 0 to 127, four bytes for each row, with the lowest bit on the left. Reading address `0xC0` gives you the buttons, and writing to it makes a sound. The full instruction set is in [docs/isa.md](docs/isa.md).
-
-## Tests
 
 ```sh
 node test/all.js
 ```
 
-Plain Node, no packages, done in under a minute. Among other things they check that:
+- 자동 회귀 테스트 15개 통과: 회로와 별도 에뮬레이터 일치, 두 게임 실행, 배선, 신호 경로, 고장 비교.
+- 새 브라우저 환경에서 벽돌깨기로 시작해 스네이크 전환, PC 키 입력, 390px 화면의 터치로 빨간 버튼 조작, 진리표 A/B 버튼을 확인했습니다. PC에서 게이트 고장과 수리를 확인했습니다.
+- 실제 iPhone/Safari, 모든 고장 패턴의 화면 출력은 별도로 확인하지 않았습니다.
 
-- random programs do exactly the same on the gates as on a separate emulator, written only from the instruction set document
-- both games run on the same processor, gate for gate
-- the chip's layout has no shorts and every wire is connected
-- every gate that "Follow a signal" shows really listens to the one before it
-- what the page says about a broken gate is what happens
+## 라이선스와 크레딧
 
-## Where things are
-
-| Files | What they do |
-|---|---|
-| `js/hdl.js`, `js/chip.js` | The chip, described in gates |
-| `js/asm.js`, `js/game.js`, `js/snake.js` | The assembler and the two games |
-| `js/sim.js`, `js/machine.js` | The gate simulator, and the clock and buttons around it |
-| `js/layout.js` | Places the gates and routes the wires |
-| `js/stage.js`, `js/chipview.js`, `js/outer.js`, `js/gpu.js` | The WebGL 2 picture |
-| `js/twin.js`, `js/why.js` | What a broken gate does, measured and put into words |
-| `js/app.js`, `js/flight.js`, `js/camera.js`, `js/ride.js`, `js/labels.js`, `js/words.js`, `js/how.js` | Controls, camera, signal ride and text |
-
-## Contributing
-
-A third game would be great. So would bug reports and clearer explanations. See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Who made this
-
-[Claude Opus 5.6](https://www.anthropic.com/claude) and [@sebthedev](https://sebthe.dev). The task was to build anything it liked that would show what it can do. This is what it came up with.
-
-[MIT License](LICENSE). The typefaces are Handjet, Martian Mono and Schibsted Grotesk, loaded from Google Fonts.
+원작: **Claude Opus 5.6**, [@sebthedev](https://sebthe.dev/). 원작의 [MIT 라이선스](LICENSE)와 저작권 고지를 유지합니다. 한국어 표시에는 [Noto Sans KR](OFL-Noto-Sans-KR.txt)을 더했습니다. 라틴 타이포그래피는 원작의 Handjet, Martian Mono, Schibsted Grotesk를 사용합니다.

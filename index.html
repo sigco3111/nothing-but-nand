@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>Nothing but NAND</title>
+<title>NAND만으로</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="A working computer inside your browser, built from about 13,000 tiny switches. It plays Bricks and Snake. Zoom in until you can see the atoms, or break one switch and watch what happens.">
-<link rel="canonical" href="https://nand.sebthe.dev/">
+<meta name="description" content="스위치 약 1만 3천 개로 만든 컴퓨터가 브라우저에서 벽돌깨기와 스네이크를 실행해요. 원자까지 확대하거나 스위치 하나를 고장 내 보세요.">
+<link rel="author" href="https://nand.sebthe.dev/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#f5c117">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://nand.sebthe.dev/">
-<meta property="og:title" content="Nothing but NAND">
-<meta property="og:description" content="A working computer inside your browser, built from about 13,000 tiny switches. It plays Bricks and Snake. Zoom in until you can see the atoms, or break one switch and watch what happens.">
+
+<meta property="og:title" content="NAND만으로">
+<meta property="og:description" content="스위치 약 1만 3천 개로 만든 컴퓨터가 브라우저에서 벽돌깨기와 스네이크를 실행해요. 원자까지 확대하거나 스위치 하나를 고장 내 보세요.">
 <meta property="og:image" content="https://nand.sebthe.dev/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A cream handheld game console with two red buttons, playing a brick game, on yellow.">
+<meta property="og:image:alt" content="노란 배경에 빨간 버튼 두 개가 달린 휴대용 게임기가 벽돌깨기를 실행하는 모습.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,21 +24,21 @@
 </head>
 <body>
 <main id="app" data-place="outside" data-ready="no">
-  <canvas id="view" aria-label="A handheld game console, drawn in three dimensions. Scroll or pinch to go inside."></canvas>
+  <canvas id="view" aria-label="3D 휴대용 게임기. 스크롤하거나 두 손가락을 벌려 안쪽을 살펴보세요."></canvas>
   <canvas id="labels" aria-hidden="true"></canvas>
 
   <header id="intro">
-    <h1 id="title">Nothing but NAND</h1>
-    <p><span id="lead">This is a whole computer, running inside your browser. It is built from <strong id="count">12,989</strong> copies of one tiny switch, and this game is the program it runs.</span> <button id="how-open" type="button">How is that possible?</button></p>
-    <small id="by">Made by <span>Claude Opus 5.6</span> <span>and <a href="https://sebthe.dev" target="_blank" rel="author noopener">@sebthedev</a></span></small>
+    <h1 id="title">NAND만으로</h1>
+    <p><span id="lead">브라우저 안에서 작동하는 컴퓨터예요. 같은 종류의 작은 스위치 <strong id="count">12,989</strong>개가 모여 이 게임을 실행해요.</span> <button id="how-open" type="button">어떻게 작동하나요?</button></p>
+    <small id="by">제작: <span>Claude Opus 5.6</span>, <span><a href="https://sebthe.dev" target="_blank" rel="author noopener">@sebthedev</a></span></small>
   </header>
 
-  <aside id="live" aria-label="The game, live">
-    <button id="mini" type="button" aria-label="Back to the game"><canvas id="screen" width="32" height="32"></canvas></button>
+  <aside id="live" aria-label="실시간 게임 화면">
+    <button id="mini" type="button" aria-label="게임으로 돌아가기"><canvas id="screen" width="32" height="32"></canvas></button>
     <div id="clock">
-      <label for="speed" id="speedtext">Real time</label>
+      <label for="speed" id="speedtext">실시간</label>
       <input id="speed" type="range" min="0" max="100" step="0.5" value="100">
-      <button id="auto" type="button" aria-pressed="true">Auto speed</button>
+      <button id="auto" type="button" aria-pressed="true">자동 속도</button>
     </div>
   </aside>
 
@@ -50,69 +50,69 @@
       <div id="sayacts"></div>
     </section>
     <div id="acts">
-      <button id="dive" type="button" class="main">Take me inside</button>
-      <button id="swap" type="button">Play Snake</button>
-      <button id="ride" type="button">Follow a signal</button>
-      <button id="break" type="button">Break a gate</button>
-      <button id="sound" type="button" aria-pressed="false" class="small">Sound off</button>
-      <button id="restart" type="button" class="small">Restart game</button>
+      <button id="dive" type="button" class="main">안쪽 둘러보기</button>
+      <button id="swap" type="button">스네이크 하기</button>
+      <button id="ride" type="button">신호 따라가기</button>
+      <button id="break" type="button">게이트 고장 내기</button>
+      <button id="sound" type="button" aria-pressed="false" class="small">소리 꺼짐</button>
+      <button id="restart" type="button" class="small">게임 재시작</button>
     </div>
-    <nav id="ruler" aria-label="How deep you are">
+    <nav id="ruler" aria-label="확대 단계">
       <p id="size"></p>
       <div id="track">
-        <input id="depth" type="range" min="0" max="6" step="0.002" value="0" aria-label="Depth">
+        <input id="depth" type="range" min="0" max="6" step="0.002" value="0" aria-label="확대 단계">
         <div id="stops"></div>
       </div>
     </nav>
   </div>
 
-  <div id="boot" role="status"><p id="boottext">Wiring up the gates</p></div>
+  <div id="boot" role="status"><p id="boottext">게이트 연결 중</p></div>
 </main>
 
 <dialog id="how" aria-labelledby="how-title">
-  <button id="how-close" type="button">Close</button>
+  <button id="how-close" type="button">닫기</button>
 
   <section class="what">
     <div>
-      <h2 id="how-title">A computer inside your browser</h2>
-      <p>It really works, and the <span data-say="game">brick game</span> is the program it is running right now.</p>
-      <p>In a normal browser game, the page's code moves the <span data-say="thing">ball</span>. Here the code only does one job: it turns tiny switches on and off. The switches are wired up as a computer, and that computer moves the <span data-say="thing">ball</span>.</p>
+      <h2 id="how-title">브라우저 안의 컴퓨터</h2>
+      <p>실제로 작동해요. 지금 실행 중인 프로그램은 <span data-say="game">벽돌깨기</span>예요.</p>
+      <p>보통 브라우저 게임에서는 페이지 코드가 <span data-say="thing">공</span>의 위치를 직접 바꿔요. 여기서 코드는 작은 스위치를 켜고 끄는 일만 해요. 스위치를 연결해 만든 컴퓨터가 <span data-say="thing">공</span>을 움직여요.</p>
     </div>
     <figure>
-      <div class="stack"><b class="game">The game</b><b class="code">Code in your browser</b><i>Normal game</i></div>
-      <div class="stack"><b class="game">The game</b><b class="prog"><span>A program of <span data-say="words">239</span> instructions</span></b><b class="cpu">A processor and memory</b><b class="gates"><span><span data-say="gates">12,989</span> switches</span></b><b class="code">Code in your browser</b><i>This game</i></div>
+      <div class="stack"><b class="game">게임</b><b class="code">브라우저 코드</b><i>일반 게임</i></div>
+      <div class="stack"><b class="game">게임</b><b class="prog"><span>명령어 <span data-say="words">239</span>개로 된 프로그램</span></b><b class="cpu">프로세서와 메모리</b><b class="gates"><span><span data-say="gates">12,989</span>개 스위치</span></b><b class="code">브라우저 코드</b><i>이 게임</i></div>
     </figure>
   </section>
 
   <section class="one">
-    <h3>It is all this one switch</h3>
+    <h3>모든 것은 이 스위치 하나에서 시작해요</h3>
     <div id="try">
       <button id="try-a" type="button" aria-pressed="false">A</button>
       <button id="try-b" type="button" aria-pressed="false">B</button>
       <svg viewBox="0 0 240 148" aria-hidden="true"><path class="a" d="M0 32H40V52H78"/><path class="b" d="M0 116H40V96H78"/><path class="out" d="M170 74H206"/><path class="body" d="M78 28h36a46 46 0 0 1 0 92H78z"/><circle class="dot" cx="167" cy="74" r="7"/><circle class="lamp" cx="220" cy="74" r="17"/></svg>
     </div>
-    <p id="try-says" aria-live="polite">Both are off, so the light is on.</p>
-    <p>It is called a NAND gate. Two inputs, one light. The light goes off only when both inputs are on. Press A and B to try it.</p>
-    <p>Wire up four and they can remember a one or a zero. Wire up nine and they can do one step of an addition. Keep going and you get a computer.</p>
+    <p id="try-says" aria-live="polite">둘 다 꺼져 있어서 불이 켜져 있어요.</p>
+    <p>NAND 게이트라고 해요. 입력은 두 개, 불은 하나예요. 두 입력이 모두 켜져야 불이 꺼져요. A와 B를 눌러 보세요.</p>
+    <p>네 개를 연결하면 1이나 0을 기억할 수 있어요. 아홉 개를 연결하면 덧셈 한 자리를 계산할 수 있어요. 이렇게 계속 연결하면 컴퓨터가 돼요.</p>
   </section>
 
   <section class="all">
-    <h3>And this is all <span data-say="gates">12,989</span>, live</h3>
-    <canvas id="dots" width="130" height="100" role="img" aria-label="One dot for each switch in the chip. Bright dots are on."></canvas>
-    <p>One dot for each switch. Bright means on. They are playing the game while you read this.</p>
-    <ul><li class="cpu">Processor and small memory</li><li class="prog">The program</li><li class="pic">Picture memory</li></ul>
+    <h3>게이트 <span data-say="gates">12,989</span>개의 실시간 상태</h3>
+    <canvas id="dots" width="130" height="100" role="img" aria-label="점 하나가 스위치 하나예요. 밝은 점은 켜진 스위치예요."></canvas>
+    <p>점 하나가 스위치 하나예요. 밝은 점은 켜진 상태를 뜻해요. 글을 읽는 동안에도 스위치는 계속 게임을 실행하고 있어요.</p>
+    <ul><li class="cpu">프로세서와 소형 메모리</li><li class="prog">프로그램</li><li class="pic">화면 메모리</li></ul>
   </section>
 
   <section class="real">
     <div>
-      <h3>Want proof? Change the program</h3>
-      <p>Give the same processor another program and it plays <span data-say="other">Snake</span>. Only the program is new. The other <span data-say="same">10,222</span> switches are wired exactly as before.</p>
-      <p>Or jam a single switch and watch the computer get things wrong. Nobody scripted what you will see.</p>
-      <p class="go"><button id="how-swap" type="button" class="main">Play Snake</button> <button id="how-break" type="button">Break a gate</button> <button id="how-dive" type="button">Take me inside</button></p>
+      <h3>프로그램을 바꿔 확인해 보세요</h3>
+      <p>같은 프로세서에 다른 프로그램을 넣으면 <span data-say="other">스네이크</span>가 실행돼요. 프로그램만 바뀌며 나머지 스위치 <span data-say="same">10,222</span>개는 똑같이 연결돼 있어요.</p>
+      <p>스위치 하나의 출력을 고정하고 컴퓨터가 어떻게 오동작하는지 살펴보세요. 결과는 미리 정해 둔 연출이 아니에요.</p>
+      <p class="go"><button id="how-swap" type="button" class="main">스네이크 하기</button> <button id="how-break" type="button">게이트 고장 내기</button> <button id="how-dive" type="button">안쪽 둘러보기</button></p>
     </div>
     <div>
-      <h3>What is made up?</h3>
-      <p>The processor was designed for this page, so it is not a copy of a real chip. But a real one can be built the same way, from NAND gates alone. The clock, the buttons, the screen and the speaker are outside the chip. The atoms at the bottom of the zoom are an illustration.</p>
+      <h3>어디까지가 모형인가요?</h3>
+      <p>프로세서는 이 페이지를 위해 설계했으며 실물 칩을 복제한 것이 아니에요. 다만 같은 방식으로 NAND 게이트만 써서 실제 칩도 만들 수 있어요. 클록, 버튼, 화면, 스피커는 칩 밖에 있고, 가장 깊이 확대했을 때 보이는 원자는 설명을 위한 그림이에요.</p>
     </div>
   </section>
 </dialog>
