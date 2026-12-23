@@ -2,6 +2,7 @@
 
 NAND 게이트만 연결해서 만든 8비트 컴퓨터를 브라우저에서 직접 살펴보는 게임 겸 회로 시각화입니다. 같은 프로세서로 **벽돌깨기**와 **스네이크**를 실행하고, 기판에서 게이트나 실리콘 원자까지 확대할 수 있습니다. 애니메이션이 아니라 실제로 시뮬레이션 중인 칩의 상태가 화면에 반영됩니다.
 
+- **[한국어판 실행](https://sigco3111.github.io/nothing-but-nand/)**
 - 원작: [Rektoooooo/nothing-but-nand](https://github.com/Rektoooooo/nothing-but-nand) · [영어판 플레이](https://nand.sebthe.dev/) · [원본 README](README.en.md)
 - 한국어판: 메뉴, 조작 안내, 회로 설명, NAND 실험, 신호 추적, 고장 진단을 번역했습니다. 명령어, 회로 내부 식별자와 제작자 표기는 원본을 유지합니다.
 
