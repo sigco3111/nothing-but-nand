@@ -1,3 +1,4 @@
+@font-face { font-family: "Noto Sans KR"; src: url(../noto-sans-kr.ttf) format("truetype"); font-weight: 100 900; font-display: swap; }
 :root {
   --ground: #f5c117;
   --ink: #1b1a1c;
@@ -5,9 +6,9 @@
   --cream: #fbf6ea;
   --plum: #1a1424;
   --lit: #ffd257;
-  --display: Handjet, ui-monospace, monospace;
-  --text: "Schibsted Grotesk", system-ui, sans-serif;
-  --mono: "Martian Mono", ui-monospace, monospace;
+  --display: Handjet, "Noto Sans KR", ui-monospace, monospace;
+  --text: "Schibsted Grotesk", "Noto Sans KR", system-ui, sans-serif;
+  --mono: "Martian Mono", "Noto Sans KR", ui-monospace, monospace;
   --edge: calc(clamp(14px, 2.6vw, 34px) + max(env(safe-area-inset-left), env(safe-area-inset-right)));
 }
 * { box-sizing: border-box; }
@@ -281,3 +282,13 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 26px; border-radius
   [data-place="inside"] #restart { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Hangul needs more vertical room than the Latin display face. */
+:lang(ko) h1 { line-height: .98; font-size: clamp(48px, 7.7vw, 116px); }
+:lang(ko) #saytitle { line-height: 1.13; }
+:lang(ko) :is(#intro,#say,#how,#ruler) { word-break: keep-all; overflow-wrap: anywhere; }
+:lang(ko) #stops button { white-space: nowrap; }
+@media (max-width: 640px) {
+  :lang(ko) #intro #by { position: static; display: block; grid-column: 1 / -1; text-align: left; margin: 0; font-size: 11px; }
+  :lang(ko) #intro #by span { display: inline; }
+}
