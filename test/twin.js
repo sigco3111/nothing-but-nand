@@ -9,7 +9,7 @@ const info = NN.buildChip(NN.assemble(NN[NN.game.source]).words), nl = info.nl, 
 const why = new NN.Why(info, M.sim), last = (g) => { let r; for (const x of g) r = x; return r; };
 
 for (let g = nl.nPins; g < nl.a.length; g++) need(why.job(g) && !/undefined|NaN/.test(why.job(g)), `gate ${g} (${nl.name[g] || nl.block[g]}) has no job: ${why.job(g)}`);
-for (const [q, x, y] of [[info.screen[0][0], 1, 1], [info.screen[127][7], 32, 32]]) need(why.job(q).includes(`column ${x}, row ${y}.`), "pixel: " + why.job(q));
+for (const [q, x, y] of [[info.screen[0][0], 1, 1], [info.screen[127][7], 32, 32]]) need(why.job(q).includes(`${x}번째 열, ${y}번째 행`), "pixel: " + why.job(q));
 info.work.forEach((w, k) => w.forEach((q, b) => need(nl.name[q] === `scratch byte ${k} bit ${b}`, "scratch byte " + k)));
 
 // nothing broken: no difference, also from the middle of a beat, with buttons down, or in reset
@@ -39,7 +39,7 @@ for (const [g, v] of picks) {
   const snap = NN.snapshot(M), at = `gate ${g} (${nl.name[g] || nl.block[g]}) stuck ${v}: `;
   let r; const it = NN.compare(info, snap, g, v, 2), t0 = performance.now(); for (let s = it.next(); !s.done; s = it.next(performance.now() - t0 > 3000)) r = s.value;
   const text = why.effect(r, v);
-  need(text && !/undefined|NaN|Infinity|already stopped/.test(text), at + text);
+  need(text && !/undefined|NaN|Infinity|이미 멈춰/.test(text), at + text);
   // the real one from here on: same break, same moment
   put(H, snap); M.sim.jam(g, v);
   let moved = 0, seen = "0".repeat(1024), most = 0, apart = -1, same = true, wrong = 0; const lit = new Set();
@@ -57,8 +57,8 @@ for (const [g, v] of picks) {
     if (t % NN.Machine.PER_FRAME === 0) { const now = M.bits.map((_, i) => (lit.has(i) ? 1 : 0)).join(""); if (now !== seen) { seen = now; moved = t; } lit.clear(); }
   }
   need(apart === r.astray, at + `no wrong turn, but the box says beat ${r.astray}`);
-  if (text.startsWith("Nothing changes")) need(same && !wrong && apart < 0, at + "something does change");
-  if (/the game goes on/.test(text) && apart < 0) need(/pixel/.test(text) === most > 0, at + `${most} pixels wrong, but: ${text}`);
+  if (text.startsWith("아무것도 바뀌지 않아요")) need(same && !wrong && apart < 0, at + "something does change");
+  if (/게임이 계속돼요/.test(text) && apart < 0) need(/픽셀/.test(text) === (most > 0), at + `${most} pixels wrong, but: ${text}`);
   need(most === r.most, at + `${most} pixels wrong at once, not ${r.most}`);
   need(moved === r.moved && seen.split("1").length - 1 === r.lit, at + `the picture moved until ${moved}, not ${r.moved}`);
   const kind = text.replace(/[\d,.]+/g, "#").replace(/ (is|are|beats?|gates?) /g, " ").slice(-60); kinds[kind] = kinds[kind] || { n: 0, e: at + text }; kinds[kind].n++;
